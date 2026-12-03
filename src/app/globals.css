@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #070B14;
+  --brand-accent: #D4AF37;
+  --brand-surface: #111827;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--brand-primary);
+  color: #f8fafc;
+}
+
+body {
+  background-color: var(--brand-primary);
+  color: #f8fafc;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-luxury {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+/* Luxury glass surface */
+.luxury-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 24, 39, 0.82) 0%,
+    rgba(10, 15, 28, 0.72) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.luxury-glass-hover {
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.luxury-glass-hover:hover {
+  border-color: rgba(212, 175, 55, 0.42);
+  box-shadow: 0 18px 45px -20px rgba(212, 175, 55, 0.22);
+}
+
+/* Gold metallic gradient CTA */
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #e5c76b 0%, var(--brand-accent) 48%, #b68d23 100%);
+  color: #070b14;
+  box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.gold-gradient-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 36px -8px rgba(212, 175, 55, 0.7);
+}
+
+.gold-gradient-btn:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f3dfa2 0%, var(--brand-accent) 55%, #b58d24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom Range Slider */
+input[type="range"].luxury-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+input[type="range"].luxury-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5e2a8 0%, #d4af37 60%, #a9811d 100%);
+  border: 2px solid #070b14;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.22);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].luxury-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.3);
+}
+
+input[type="range"].luxury-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5e2a8 0%, #d4af37 60%, #a9811d 100%);
+  border: 2px solid #070b14;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.22);
+  cursor: pointer;
+}
+
+/* Custom dark date picker icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.4) saturate(2) hue-rotate(10deg);
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.45);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out forwards;
+}
