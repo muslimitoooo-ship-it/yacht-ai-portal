@@ -10,6 +10,8 @@ html {
   scroll-behavior: smooth;
   background-color: var(--brand-primary);
   color: #f8fafc;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -17,6 +19,7 @@ body {
   color: #f8fafc;
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -76,7 +76,7 @@ export function PortalShell({ initialMode = "client" }: PortalShellProps) {
   const hotLeadsCount = leads.filter((l) => l.qualification.score === "HOT").length;
 
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen w-full max-w-full flex-col overflow-x-hidden">
       <TopNav
         mode={mode}
         onModeChange={handleModeChange}
@@ -84,7 +84,7 @@ export function PortalShell({ initialMode = "client" }: PortalShellProps) {
         hasNewLiveLead={hasNewLiveLead}
       />
 
-      <div className="flex-1">
+      <div className="w-full flex-1 pt-[58px] sm:pt-[69px]">
         {mode === "client" ? (
           <>
             <HeroSection onStartQuote={scrollToBuilder} />
@@ -93,8 +93,8 @@ export function PortalShell({ initialMode = "client" }: PortalShellProps) {
               onOpenAdminDemo={() => handleModeChange("admin")}
             />
 
-            {/* Luxury Footer */}
-            <footer className="mt-12 border-t border-[#D4AF37]/15 bg-[#050810]">
+            {/* Luxury Footer with safe bottom padding so mobile floating CTA never overlaps */}
+            <footer className="mt-12 border-t border-[#D4AF37]/15 bg-[#050810] pb-24 sm:pb-0">
               <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
                 <div>
                   <div className="flex items-center gap-2">

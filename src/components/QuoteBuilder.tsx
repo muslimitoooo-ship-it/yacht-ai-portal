@@ -350,15 +350,15 @@ export function QuoteBuilder({ onLeadCreated, onOpenAdminDemo }: QuoteBuilderPro
         </div>
 
         {/* Live Deterministic Estimate Pill */}
-        <div className="luxury-glass flex items-center gap-3 rounded-2xl px-4 py-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4AF37]/15 text-[#D4AF37]">
+        <div className="luxury-glass flex w-full min-w-0 items-center gap-3 rounded-2xl px-4 py-3 sm:w-auto">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D4AF37]/15 text-[#D4AF37]">
             <Crown className="h-4 w-4" />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] uppercase tracking-wider text-slate-400">
               Live Charter Estimate
             </p>
-            <p className="text-sm font-semibold tabular-nums text-[#F2DA8B] sm:text-base">
+            <p className="truncate text-sm font-semibold tabular-nums text-[#F2DA8B] sm:text-base">
               {formatPriceRange(liveEstimate)}
             </p>
           </div>
@@ -380,7 +380,7 @@ export function QuoteBuilder({ onLeadCreated, onOpenAdminDemo }: QuoteBuilderPro
                 }
               }}
               disabled={Boolean(generatedQuote)}
-              className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-left transition-all ${
+              className={`flex min-w-0 items-center gap-2 rounded-2xl border px-3 py-3 text-left transition-all sm:gap-2.5 sm:px-3.5 ${
                 isActive
                   ? "border-[#D4AF37]/70 bg-[#D4AF37]/12 text-white shadow-[0_0_24px_-12px_rgba(212,175,55,0.6)]"
                   : isCompleted
@@ -408,7 +408,7 @@ export function QuoteBuilder({ onLeadCreated, onOpenAdminDemo }: QuoteBuilderPro
       {/* Main Builder Layout */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left Interactive Step Area */}
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <div className="luxury-glass rounded-3xl p-5 sm:p-8">
             {/* ================= STEP 1: EXPERIENCE & GUESTS ================= */}
             {step === 1 && (
@@ -1002,7 +1002,7 @@ export function QuoteBuilder({ onLeadCreated, onOpenAdminDemo }: QuoteBuilderPro
                     >
                       <span>Special Requests (Optional)</span>
                       <span className="text-[11px] text-[#D4AF37]/80">
-                        EN • العربية • FR • RU supported
+                        EN • AR • FR • RU supported
                       </span>
                     </label>
                     <textarea
@@ -1148,7 +1148,7 @@ export function QuoteBuilder({ onLeadCreated, onOpenAdminDemo }: QuoteBuilderPro
         </div>
 
         {/* Right Sticky Charter Summary Card */}
-        <aside className="lg:col-span-4">
+        <aside className="min-w-0 lg:col-span-4">
           <div className="luxury-glass sticky top-24 rounded-3xl p-5 sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2">

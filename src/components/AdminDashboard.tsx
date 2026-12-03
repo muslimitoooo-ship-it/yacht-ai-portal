@@ -167,7 +167,7 @@ export function AdminDashboard({
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <main className="mx-auto w-full max-w-7xl px-4 pb-24 pt-8 sm:px-6 sm:py-12 lg:px-8">
       {/* Dashboard Top Header */}
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
@@ -319,7 +319,7 @@ export function AdminDashboard({
       {/* Main Content Split: Leads Table + Detail Panel */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Leads Table */}
-        <div className={selectedLead ? "lg:col-span-7" : "lg:col-span-12"}>
+        <div className={selectedLead ? "min-w-0 lg:col-span-7" : "min-w-0 lg:col-span-12"}>
           <div className="luxury-glass overflow-hidden rounded-3xl">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
@@ -424,7 +424,7 @@ export function AdminDashboard({
 
         {/* Lead Detail Drawer / Inspector Panel */}
         {selectedLead && (
-          <aside className="lg:col-span-5">
+          <aside className="min-w-0 lg:col-span-5">
             <div className="luxury-glass animate-fade-up sticky top-24 rounded-3xl p-5 sm:p-6">
               {/* Drawer Header */}
               <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">

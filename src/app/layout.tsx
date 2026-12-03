@@ -38,9 +38,9 @@ export default function RootLayout({
     <html
       lang="en"
       style={themeStyle}
-      className={`${cormorant.variable} ${jakarta.variable} dark`}
+      className={`${cormorant.variable} ${jakarta.variable} dark overflow-x-hidden`}
     >
-      <body className="min-h-screen bg-[var(--brand-primary)] text-slate-100 antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5E2A8]">
+      <body className="min-h-screen overflow-x-hidden bg-[var(--brand-primary)] text-slate-100 antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5E2A8]">
         {children}
       </body>
     </html>

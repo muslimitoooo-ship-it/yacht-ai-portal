@@ -29,8 +29,8 @@ export function HeroSection({ onStartQuote }: HeroSectionProps) {
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           {/* Top Luxury Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#0F172A]/80 px-4 py-1.5 text-xs font-medium tracking-wide text-[#E8CD78] backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+          <div className="mb-6 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-[#D4AF37]/30 bg-[#0F172A]/80 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#E8CD78] backdrop-blur-md sm:px-4 sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
             <span>{clientConfig.location}</span>
             <span className="text-[#D4AF37]/40">•</span>
             <span className="text-slate-300">24/7 AI Charter Concierge</span>
@@ -55,10 +55,10 @@ export function HeroSection({ onStartQuote }: HeroSectionProps) {
             <button
               type="button"
               onClick={onStartQuote}
-              className="gold-gradient-btn group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-4 text-sm font-semibold tracking-wide sm:w-auto sm:px-9 sm:text-base"
+              className="gold-gradient-btn group inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-semibold tracking-wide sm:w-auto sm:gap-2.5 sm:px-9 sm:py-4 sm:text-base"
             >
               <span>Get Your Instant Charter Estimate in 30 Seconds</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
 
@@ -90,7 +90,7 @@ export function HeroSection({ onStartQuote }: HeroSectionProps) {
                 <span>Multilingual AI</span>
               </div>
               <p className="mt-1 text-xs text-slate-300">
-                English, العربية, Français & Русский
+                English, Arabic, French & Russian
               </p>
             </div>
 

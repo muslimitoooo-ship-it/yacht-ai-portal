@@ -23,8 +23,15 @@ const QUICK_PROMPTS = [
   "What is the dress code?",
 ];
 
-function isArabicText(text: string): boolean {
-  return /[\u0600-\u06FF]/.test(text);
+/**
+ * Only treat a message as RTL when Arabic characters genuinely predominate,
+ * keeping English/French/Russian messages strictly left-to-right.
+ */
+function isPrimaryArabic(text: string): boolean {
+  const arabicMatches = text.match(/[\u0600-\u06FF]/g);
+  if (!arabicMatches || arabicMatches.length === 0) return false;
+  const latinOrCyrillicMatches = text.match(/[A-Za-z\u0400-\u04FF]/g);
+  return arabicMatches.length > (latinOrCyrillicMatches?.length ?? 0);
 }
 
 export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProps) {
@@ -35,7 +42,7 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
     {
       id: "welcome-msg",
       role: "assistant",
-      content: `Welcome to ${clientConfig.companyName}. I'm your private AI Concierge—ask me anything in English, العربية, Français, or Русский about our fleet, berth location, catering, or pricing.`,
+      content: `Welcome to ${clientConfig.companyName}. I'm your private AI Concierge—ask me anything in English, Arabic, French, or Russian about our fleet, berth location, catering, or pricing.`,
       timestamp: new Date().toISOString(),
     },
   ]);
@@ -99,20 +106,24 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
-      {/* Expanded Chat Panel */}
+    <>
+      {/* Expanded Chat Panel — strictly viewport-constrained on mobile, docked right on desktop */}
       {isOpen && (
-        <div className="animate-fade-up mb-3 flex h-[520px] max-h-[78vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-[#D4AF37]/35 bg-[#0A101E]/95 shadow-[0_24px_80px_-15px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:w-[395px]">
+        <div
+          role="dialog"
+          aria-label="AI Yacht Concierge"
+          className="animate-fade-up fixed inset-x-3 bottom-20 z-50 flex h-[min(520px,75dvh)] max-h-[75dvh] w-auto flex-col overflow-hidden rounded-3xl border border-[#D4AF37]/35 bg-[#0A101E]/95 shadow-[0_24px_80px_-15px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[520px] sm:w-[400px]"
+        >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[#D4AF37]/20 bg-gradient-to-r from-[#131D33] to-[#0B1222] px-4 py-3.5">
-            <div className="flex items-center gap-2.5">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[#F2DA8B]">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D4AF37]/20 bg-gradient-to-r from-[#131D33] to-[#0B1222] px-4 py-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[#F2DA8B]">
                 <Sparkles className="h-4 w-4" />
                 <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0B1222] bg-emerald-400" />
               </div>
-              <div>
-                <p className="text-sm font-semibold text-white">AI Yacht Concierge</p>
-                <p className="text-[11px] text-[#D4AF37]/85">EN • العربية • FR • RU</p>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-white">AI Yacht Concierge</p>
+                <p className="truncate text-[11px] text-[#D4AF37]/85">EN • AR • FR • RU</p>
               </div>
             </div>
 
@@ -120,16 +131,16 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close AI Concierge chat"
-              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Messages */}
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5 sm:p-4">
             {messages.map((msg) => {
-              const rtl = isArabicText(msg.content);
+              const rtl = isPrimaryArabic(msg.content);
               const isUser = msg.role === "user";
               return (
                 <div
@@ -138,7 +149,9 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
                 >
                   <div
                     dir={rtl ? "rtl" : "ltr"}
-                    className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                    className={`max-w-[88%] break-words whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-left text-xs leading-relaxed ${
+                      rtl ? "text-right" : "text-left"
+                    } ${
                       isUser
                         ? "rounded-br-sm bg-gradient-to-br from-[#E5C76B] to-[#C29A29] font-medium text-[#070B14]"
                         : "rounded-bl-sm border border-white/10 bg-[#121B2E] text-slate-200"
@@ -162,13 +175,13 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
 
           {/* Quick Prompt Chips */}
           {messages.length <= 2 && (
-            <div className="flex gap-1.5 overflow-x-auto border-t border-white/5 px-3 py-2">
+            <div className="flex max-w-full shrink-0 gap-1.5 overflow-x-auto border-t border-white/5 px-3 py-2">
               {QUICK_PROMPTS.map((q) => (
                 <button
                   key={q}
                   type="button"
                   onClick={() => void sendMessage(q)}
-                  className="shrink-0 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/8 px-3 py-1 text-[11px] text-[#F2DA8B] transition-colors hover:bg-[#D4AF37]/20"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/8 px-3 py-1 text-[11px] text-[#F2DA8B] transition-colors hover:bg-[#D4AF37]/20"
                 >
                   {q}
                 </button>
@@ -177,18 +190,20 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
           )}
 
           {/* Quote Nudge Bar */}
-          <div className="flex items-center justify-between border-t border-white/5 bg-[#0C1324] px-3.5 py-2">
-            <span className="text-[11px] text-slate-400">Want an instant exact price?</span>
+          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-white/5 bg-[#0C1324] px-3.5 py-2">
+            <span className="truncate text-[11px] text-slate-400">
+              Want an instant exact price?
+            </span>
             <button
               type="button"
               onClick={() => {
                 setIsOpen(false);
                 onJumpToBuilder();
               }}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E5C76B] hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-[#E5C76B] hover:underline"
             >
               <span>Open Quote Builder</span>
-              <ArrowUpRight className="h-3 w-3" />
+              <ArrowUpRight className="h-3 w-3 shrink-0" />
             </button>
           </div>
 
@@ -198,14 +213,14 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
               e.preventDefault();
               void sendMessage(input);
             }}
-            className="flex items-center gap-2 border-t border-white/10 bg-[#080E1B] p-3"
+            className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#080E1B] p-2.5 sm:p-3"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask in English, العربية, FR, or RU..."
-              className="flex-1 rounded-xl border border-white/10 bg-[#10182A] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-[#D4AF37] focus:outline-none"
+              placeholder="Ask in English, Arabic, French, or Russian..."
+              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#10182A] px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:border-[#D4AF37] focus:outline-none sm:px-3.5"
             />
             <button
               type="submit"
@@ -219,19 +234,27 @@ export function ConciergeChatWidget({ onJumpToBuilder }: ConciergeChatWidgetProp
         </div>
       )}
 
-      {/* Floating Toggle Pill */}
+      {/* Floating Toggle Pill — sleek compact pill on mobile, full label on desktop */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="gold-gradient-btn group ml-auto flex items-center gap-2.5 rounded-full px-5 py-3.5 text-xs font-bold tracking-wide shadow-2xl sm:text-sm"
+        aria-expanded={isOpen}
+        className="gold-gradient-btn group fixed bottom-4 right-4 z-50 flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-3 text-xs font-bold tracking-wide shadow-2xl sm:bottom-6 sm:right-6 sm:gap-2.5 sm:px-5 sm:py-3.5 sm:text-sm"
       >
-        <span className="relative flex h-2.5 w-2.5">
+        <span className="relative flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#070B14] opacity-50" />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#070B14]" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#070B14] sm:h-2.5 sm:w-2.5" />
         </span>
-        <MessageSquare className="h-4 w-4" />
-        <span>{isOpen ? "Hide Concierge" : "Ask Our AI Concierge"}</span>
+        {isOpen ? (
+          <X className="h-4 w-4 shrink-0" />
+        ) : (
+          <MessageSquare className="h-4 w-4 shrink-0" />
+        )}
+        <span className="sm:hidden">{isOpen ? "Close" : "AI Concierge"}</span>
+        <span className="hidden sm:inline">
+          {isOpen ? "Hide Concierge" : "Ask Our AI Concierge"}
+        </span>
       </button>
-    </div>
+    </>
   );
 }
